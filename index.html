@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS & JavaScript Interactive Experience</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* Section styling */
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Part 1: CSS Animations */
+        .animation-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .animated-element {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff7e5f, #feb47b);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        /* Button styles with hover effects */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            outline: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 117, 252, 0.4);
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(17, 153, 142, 0.4);
+        }
+        
+        /* Continuous animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Slide animation */
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 1s ease-out;
+        }
+        
+        /* Fade animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        /* Rotate animation */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .rotate {
+            animation: rotate 4s linear infinite;
+        }
+        
+        /* Part 3: Interactive elements */
+        .interactive-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .card {
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+            margin: 20px;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .card-front {
+            background: linear-gradient(45deg, #FF416C, #FF4B2B);
+        }
+        
+        .card-back {
+            background: linear-gradient(45deg, #3494E6, #EC6EAD);
+            transform: rotateY(180deg);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 80%;
+            position: relative;
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal.show .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #777;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bringing Web Pages to Life</h1>
+            <p>CSS3 Animations & JavaScript Functions</p>
+        </header>
+        
+        <!-- Part 1: CSS Animations -->
+        <section class="section">
+            <h2>Part 1: CSS3 Transitions and Animations</h2>
+            <p>These elements are enhanced with CSS transitions and keyframe animations.</p>
+            
+            <div class="animation-demo">
+                <button class="btn btn-primary">Hover Me</button>
+                <button class="btn btn-secondary">Hover Me Too</button>
+                <div class="animated-element pulse">Pulse</div>
+                <div class="animated-element rotate">Rotate</div>
+                <div class="animated-element slide-in">Slide</div>
+                <div class="animated-element fade-in">Fade</div>
+            </div>
+            
+            <div class="code-block">
+                /* Example CSS animation code */<br>
+                @keyframes pulse {<br>
+                &nbsp;&nbsp;0% { transform: scale(1); }<br>
+                &nbsp;&nbsp;50% { transform: scale(1.1); }<br>
+                &nbsp;&nbsp;100% { transform: scale(1); }<br>
+                }<br>
+                <br>
+                .pulse {<br>
+                &nbsp;&nbsp;animation: pulse 2s infinite;<br>
+                }
+            </div>
+        </section>
+        
+        <!-- Part 2: JavaScript Functions -->
+        <section class="section">
+            <h2>Part 2: JavaScript Functions</h2>
+            <p>Demonstrating functions with parameters, return values, and scope awareness.</p>
+            
+            <div class="interactive-demo">
+                <div>
+                    <input type="number" id="num1" placeholder="Enter a number" value="5">
+                    <input type="number" id="num2" placeholder="Enter another number" value="3">
+                </div>
+                <button class="btn btn-primary" onclick="calculate()">Calculate</button>
+                <p id="result">Result will appear here</p>
+            </div>
+            
+            <div class="code-block">
+                // JavaScript function examples<br>
+                function multiply(a, b) {<br>
+                &nbsp;&nbsp;// Local scope variables<br>
+                &nbsp;&nbsp;const result = a * b;<br>
+                &nbsp;&nbsp;return result;<br>
+                }<br>
+                <br>
+                function updateResult(elementId, value) {<br>
+                &nbsp;&nbsp;// DOM manipulation<br>
+                &nbsp;&nbsp;document.getElementById(elementId).textContent = value;<br>
+                }
+            </div>
+        </section>
+        
+        <!-- Part 3: Combining CSS & JavaScript -->
+        <section class="section">
+            <h2>Part 3: Combining CSS Animations with JavaScript</h2>
+            <p>Using JavaScript to dynamically trigger CSS animations and transitions.</p>
+            
+            <div class="interactive-demo">
+                <div class="card" id="flipCard">
+                    <div class="card-inner">
+                        <div class="card-front">Click to Flip</div>
+                        <div class="card-back">Hello World!</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="flipCard()">Flip Card</button>
+            </div>
+            
+            <div class="interactive-demo">
+                <button class="btn btn-secondary" onclick="showModal()">Show Modal</button>
+            </div>
+            
+            <div class="code-block">
+                // JavaScript triggering CSS animations<br>
+                function flipCard() {<br>
+                &nbsp;&nbsp;const card = document.getElementById('flipCard');<br>
+                &nbsp;&nbsp;card.classList.toggle('flipped');<br>
+                }<br>
+                <br>
+                function showModal() {<br>
+                &nbsp;&nbsp;const modal = document.getElementById('demoModal');<br>
+                &nbsp;&nbsp;modal.classList.add('show');<br>
+                }
+            </div>
+        </section>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Animated Modal</h2>
+            <p>This modal appears with a smooth fade and slide animation triggered by JavaScript.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Interactive Web Experience with CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        // Part 2: JavaScript Functions
+        // Global variable
+        let calculationCount = 0;
+        
+        // Function with parameters and return value
+        function multiply(a, b) {
+            // Local scope variable
+            const result = a * b;
+            return result;
+        }
+        
+        // Function that demonstrates scope
+        function calculate() {
+            const num1 = parseInt(document.getElementById('num1').value) || 0;
+            const num2 = parseInt(document.getElementById('num2').value) || 0;
+            
+            // Using the multiply function
+            const result = multiply(num1, num2);
+            
+            // Update global variable
+            calculationCount++;
+            
+            // Update DOM
+            updateResult('result', `Result: ${num1} × ${num2} = ${result} | Calculations: ${calculationCount}`);
+        }
+        
+        // Function to update result display
+        function updateResult(elementId, value) {
+            document.getElementById(elementId).textContent = value;
+        }
+        
+        // Part 3: Combining CSS & JavaScript
+        // Card flip function
+        function flipCard() {
+            const card = document.getElementById('flipCard');
+            card.classList.toggle('flipped');
+        }
+        
+        // Modal functions
+        function showModal() {
+            const modal = document.getElementById('demoModal');
+            modal.classList.add('show');
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('demoModal');
+            modal.classList.remove('show');
+        }
+        
+        // Initialize with some animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate sections on load
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.animation = `fadeIn 0.5s ease-out ${index * 0.2}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
